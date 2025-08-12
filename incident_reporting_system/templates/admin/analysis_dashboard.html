@@ -1,0 +1,132 @@
+{% extends "admin/base_site.html" %}
+
+{% block title %}Analysis Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>📊 Incident Reporting Analytics Dashboard</h1>
+
+    <!-- Refresh Scores Button -->
+    <form method="post" action="/api/analysis/refresh_scores/" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="button" style="background-color: #4CAF50; color: white;">
+            🔄 Refresh Scores
+        </button>
+    </form>
+
+    <!-- Charts -->
+    <section>
+        <h2>Incident Type Distribution</h2>
+        <img class="chart-img" src="data:image/png;base64,{{ incident_type_distribution.chart }}" alt="Incident Type Chart">
+    </section>
+
+    <section>
+        <h2>Severity Distribution</h2>
+        <img class="chart-img" src="data:image/png;base64,{{ severity_distribution.chart }}" alt="Severity Chart">
+    </section>
+
+    <section>
+        <h2>Status Distribution</h2>
+        <img class="chart-img" src="data:image/png;base64,{{ status_distribution.chart }}" alt="Status Chart">
+    </section>
+
+    <!-- Score Averages -->
+    <section>
+        <h2>📈 Average Scores</h2>
+        <p><strong>Credibility Score:</strong> {{ score_averages.avg_credibility|default:"N/A" }}</p>
+        <p><strong>Seriousness Score:</strong> {{ score_averages.avg_seriousness|default:"N/A" }}</p>
+    </section>
+
+    <!-- Task Completion -->
+    <section>
+        <h2>✅ Task Completion Rate</h2>
+        <p><strong>Total Tasks:</strong> {{ task_completion_rate.total_tasks }}</p>
+        <p><strong>Completed Tasks:</strong> {{ task_completion_rate.completed_tasks }}</p>
+        <p><strong>Completion Rate:</strong> {{ task_completion_rate.completion_rate_percent }}%</p>
+    </section>
+
+    <!-- Top Incidents -->
+    <section>
+        <h2>🔥 Top 5 Incident Types</h2>
+        <ul>
+            {% for item in top_incident_types %}
+                <li>{{ item.incident_type }} – {{ item.count }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <!-- Handler Performance -->
+    <section>
+        <h2>👮 Handler Performance</h2>
+        <ul>
+            {% for item in handler_performance %}
+                <li>{{ item.handler }} – {{ item.reports_handled }} reports</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <!-- Assignment Load -->
+    <section>
+        <h2>👷 Assignment Load</h2>
+        <ul>
+            {% for item in assignment_load %}
+                <li>{{ item.user }} – {{ item.tasks_assigned }} tasks</li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
+
+<style>
+    .dashboard {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .dashboard h1 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+
+    .dashboard h2 {
+        margin-top: 40px;
+        font-size: 1.5em;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 8px;
+    }
+
+    .dashboard p,
+    .dashboard ul {
+        font-size: 1.1em;
+        margin: 10px 0;
+    }
+
+    .dashboard ul {
+        list-style: disc inside;
+        padding-left: 0;
+    }
+
+    .chart-img {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-top: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    section {
+        margin-bottom: 40px;
+    }
+
+    .button {
+        padding: 10px 20px;
+        font-size: 1em;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>
+{% endblock %}

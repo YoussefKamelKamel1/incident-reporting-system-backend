@@ -1,0 +1,110 @@
+/* === Sidebar background and collapsed view === */
+.sidebar,
+.sidebar-mini.sidebar-collapse .main-sidebar,
+.sidebar-mini.sidebar-collapse .main-sidebar .sidebar,
+.main-sidebar::after {
+    background-color: #FFDBB6 !important;
+}
+
+/* === Sidebar text and section headings === */
+.sidebar,
+.sidebar a,
+.sidebar .app-label,
+.sidebar .model-label,
+.sidebar .section-label,
+.sidebar .nav-header {
+    color: #333 !important;
+    font-weight: 500;
+    opacity: 1 !important;
+}
+
+/* === Sidebar icons === */
+.sidebar .nav-icon {
+    color: #555 !important;
+}
+
+/* === Active sidebar item (remove blue highlight) === */
+.sidebar .nav-item.active > .nav-link,
+.sidebar .nav-link.active,
+.sidebar .active > a {
+    background-color: transparent !important;
+    color: #000 !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+/* === Hover/focus effects on sidebar links === */
+.sidebar .nav-link:hover,
+.sidebar .nav-link:focus,
+.sidebar .nav-item.active .nav-link:hover {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+    color: #000 !important;
+}
+
+/* === Top header bar (navbar) === */
+#main-header,
+.navbar,
+.main-header,
+.control-sidebar,
+.control-sidebar-dark,
+.main-footer {
+    background-color: #FFDBB6 !important;
+    color: #000 !important;
+    border-bottom: 1px solid #ddd;
+}
+
+/* === Header links/icons === */
+.navbar a,
+.navbar .nav-link,
+.navbar .user-menu a {
+    color: #000 !important;
+}
+
+/* === Top logo & label === */
+.brand-link,
+.brand-link .brand-text {
+    color: #000 !important;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.brand-link .brand-image {
+    content: url('/static/images/eye_black.png') !important;
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    background-color: transparent;
+    border-radius: 8px;
+    box-shadow: none !important;
+}
+
+/* Remove all focus/outline/blue border from logo */
+.brand-link,
+.brand-link:focus,
+.brand-link:active,
+.brand-link .brand-image,
+.brand-link .brand-image:focus,
+.brand-link .brand-image:active,
+.brand-link:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* === Login logo sizing === */
+body.login-page .login-logo img,
+.login-logo img {
+    max-height: 80px;
+    width: auto;
+}
+
+/* ✅ Restore default avatar only (remove white override) */
+.user-panel .image {
+    background: none !important;
+    background-image: none !important;
+}
+
+.user-panel img,
+.user-panel .image img {
+    display: block !important;
+}

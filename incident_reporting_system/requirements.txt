@@ -1,0 +1,10 @@
+Django
+djangorestframework
+djangorestframework-simplejwt
+requests
+matplotlib
+numpy
+sentence-transformers
+django-cors-headers
+django-jazzmin
+openai
